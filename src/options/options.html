@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WhatLanguage · Settings</title>
+  <link rel="icon" type="image/png" href="../../icons/icon32.png">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <div class="brand">
+        <img class="brand-mark" src="../../icons/icon48.png" alt="" width="36" height="36">
+        <div>
+          <h1>WhatLanguage</h1>
+          <p class="page-subtitle">Settings</p>
+        </div>
+      </div>
+      <div class="save-state" id="saveState" data-state="" aria-live="polite"></div>
+    </header>
+
+    <main class="sections">
+      <section class="card" aria-labelledby="languagesHeading">
+        <div class="card-head">
+          <div>
+            <h2 id="languagesHeading">Languages</h2>
+            <p class="hint">Each page picks one enabled language at random. Groups are only for browsing; they never change the odds.</p>
+          </div>
+          <div class="count-pill" id="enabledCount">112 of 112 enabled</div>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-field">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="languageSearch" type="search" placeholder="Search languages" aria-label="Search languages" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="toolbar-actions">
+            <button id="selectAll" class="subtle-button" type="button">Select all</button>
+            <button id="deselectAll" class="subtle-button" type="button">Deselect all</button>
+          </div>
+        </div>
+
+        <div id="languageGrid" class="language-grid" role="group" aria-label="Languages"></div>
+        <p id="noResults" class="empty-note" hidden>No languages match your search.</p>
+      </section>
+
+      <section class="card" aria-labelledby="behaviourHeading">
+        <h2 id="behaviourHeading">Behaviour</h2>
+
+        <div class="setting-row">
+          <div class="setting-text">
+            <label id="dynamicLabel">Translate dynamic content</label>
+            <p class="hint">New posts, comments and feed items as they load.</p>
+          </div>
+          <button id="dynamicToggle" class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="dynamicLabel">
+            <span class="switch-thumb"></span>
+          </button>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-text">
+            <label id="repeatLabel">Avoid repeating recent languages</label>
+            <p class="hint">Skips languages used on your last few pages when another is available.</p>
+          </div>
+          <button id="repeatToggle" class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="repeatLabel">
+            <span class="switch-thumb"></span>
+          </button>
+        </div>
+
+        <div class="setting-row">
+          <div class="setting-text">
+            <label for="providerSelect">Translation service</label>
+            <p class="hint">Auto uses Google and falls back to MyMemory if it is unavailable.</p>
+          </div>
+          <div class="select-wrap">
+            <select id="providerSelect" aria-label="Translation service">
+              <option value="auto">Automatic (Google → MyMemory)</option>
+              <option value="google">Google Translate</option>
+              <option value="mymemory">MyMemory</option>
+            </select>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="excludedHeading">
+        <h2 id="excludedHeading">Excluded websites</h2>
+        <p class="hint">Sites and their subdomains are never translated.</p>
+
+        <form id="excludeForm" class="exclude-form" novalidate>
+          <input id="excludeInput" type="text" placeholder="example.com" aria-label="Website to exclude" autocomplete="off" spellcheck="false">
+          <button type="submit" class="add-button">Add site</button>
+        </form>
+        <p id="excludeError" class="form-error" role="alert" hidden></p>
+
+        <ul id="excludedList" class="excluded-list" aria-label="Excluded websites"></ul>
+        <p id="excludedEmpty" class="empty-note">No excluded websites.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="../shared/languages.js"></script>
+  <script src="../shared/settings.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

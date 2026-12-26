@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+.DS_Store
+Thumbs.db
+
+# Browser testing profiles
+test-profile/
+browser-profile/
+playwright-report/
+test-results/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Temporary profiling output
+wl-prof/results/
+wl-prof/runs/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+desktop.ini

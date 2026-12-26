@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WhatLanguage</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="popup" id="app" data-status="loading">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-mark" src="../../icons/icon32.png" alt="" width="24" height="24">
+        <span class="brand-name">WhatLanguage</span>
+      </div>
+      <button id="gearButton" class="icon-button" type="button" title="Settings" aria-label="Open settings">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3.2"></circle>
+          <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.56-1.11 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.08a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.08a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.56 1.03z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <section class="hero" id="hero" aria-live="polite">
+      <div class="eyebrow" id="heroLabel">WhatLanguage</div>
+      <div class="language" id="heroTitle">Checking this page</div>
+      <div class="language-native" id="heroSub" hidden></div>
+      <div class="status-row">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="statusText">Just a moment…</span>
+      </div>
+      <p class="error-text" id="errorText" hidden></p>
+    </section>
+
+    <section class="actions" id="actions">
+      <button id="primaryButton" class="button primary" type="button">
+        <svg id="primaryIcon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="16 3 21 3 21 8"></polyline>
+          <line x1="4" y1="20" x2="21" y2="3"></line>
+          <polyline points="21 16 21 21 16 21"></polyline>
+          <line x1="15" y1="15" x2="21" y2="21"></line>
+          <line x1="4" y1="4" x2="9" y2="9"></line>
+        </svg>
+        <span id="primaryLabel">Reroll language</span>
+      </button>
+      <button id="toggleViewButton" class="button secondary" type="button">Show original</button>
+    </section>
+
+    <p class="notice" id="notice" role="alert" hidden></p>
+
+    <section class="controls">
+      <span class="row-label" id="toggleLabel">Translate automatically</span>
+      <button id="enabledToggle" class="switch" type="button" role="switch" aria-checked="true" aria-labelledby="toggleLabel">
+        <span class="switch-thumb"></span>
+      </button>
+    </section>
+
+    <footer class="footer">
+      <button id="optionsButton" class="link-button" type="button">
+        <span id="poolSummary">All languages enabled</span>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </footer>
+  </main>
+  <script src="../shared/languages.js"></script>
+  <script src="../shared/settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
